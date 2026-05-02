@@ -1,7 +1,7 @@
 import { createContext, useReducer } from "react";
 
 const Data = createContext();
-const initialData = {theme: "light"};
+const initialData = {theme: localStorage.getItem("theme") === null ? "light" : localStorage.getItem("theme")};
 const reducer = (state, action) => {
   switch (action.type) {
     case "CHANGE_THEME":
@@ -15,7 +15,8 @@ export function DataProvider({ children }) {
   const [firstState, dispatch] = useReducer(reducer, initialData);
 
   const changeTheme = (newTheme) => {
-  dispatch({ type: "CHANGE_THEME", newValue: newTheme });
+    localStorage.setItem("theme", newTheme);
+    dispatch({ type: "CHANGE_THEME", newValue: newTheme });
   };
 
   return (
