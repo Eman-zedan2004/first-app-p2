@@ -15,6 +15,16 @@ export default function Header() {
       }}>{theme === "light" ? <FaRegMoon /> : <FaRegSun />}</button>
       <ul className="flex">
         <li className="main-list">
+          <NavLink className="main-link" to="/Signin">
+            Sign In
+          </NavLink>
+        </li>
+        <li className="main-list">
+          <NavLink className="main-link" to="/Signup">
+            Sign Up
+          </NavLink>
+        </li>
+        <li className="main-list">
           <NavLink className="main-link" to="/Basic">
             Basics
           </NavLink>

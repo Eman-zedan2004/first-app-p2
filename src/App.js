@@ -5,8 +5,20 @@ import Framework from './pages/Framework';
 import Tips from './pages/Tips';
 import { useContext } from "react";
 import Data from './context/Data';
+import SignUp from './pages/SignUp';
+import Signin from './pages/Signin';
 
 const router = createBrowserRouter([
+    {
+    path: "/Signin",
+    element: <Signin />,
+    errorElement: <h1>Not Found</h1>,
+  },
+    {
+    path: "/Signup",
+    element: <SignUp />,
+    errorElement: <h1>Not Found</h1>,
+  },
   {
     path: "/",
     element: <Home />,
