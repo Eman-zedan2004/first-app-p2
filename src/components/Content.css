@@ -1,0 +1,8 @@
+.page-content {
+  display: flex;
+  justify-content: center;
+  font-size: 40px;
+  font-weight: 700;
+  color: black;
+  min-height: calc(100vh - 160px);
+}
