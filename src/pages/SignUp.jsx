@@ -10,6 +10,8 @@ import { useNavigate } from "react-router";
 export default function SignUp () {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState(false);
+  const [messageError, setMessageError] = useState("");
   let navigate = useNavigate();
   return (
     <div>
@@ -37,9 +39,30 @@ export default function SignUp () {
               .catch((error) => {
                 const errorCode = error.code;
                 const errorMessage = error.message;
+                setError(true);
+                switch(errorCode) {
+                case "auth/invalid-email":
+                  setMessageError("wrong email");
+                break;
+                case "auth/invalid-credential":
+                  setMessageError("wrong password");
+                break;
+                case "auth/missing-password":
+                  setMessageError("enter password");
+                break;
+                case "auth/too-many-requests":
+                  setMessageError("try later!");
+                break;
+                case "auth/weak-password":
+                  setMessageError("weak password");
+                break;
+                default: 
+                  setMessageError("error");
+                }
               });
           }}>Sign up</button>
           <p className="account">If you have account<Link to="/Signin">Sign in</Link> now</p>
+          {error && <p>{messageError}</p>}
         </form>
       </main>
       <Footer />
