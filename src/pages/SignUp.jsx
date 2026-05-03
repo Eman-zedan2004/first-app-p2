@@ -5,10 +5,12 @@ import { Link } from "react-router-dom";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from '../firebase/Config';
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
 export default function SignUp () {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  let navigate = useNavigate();
   return (
     <div>
       <Helmet>
@@ -27,18 +29,14 @@ export default function SignUp () {
             eo.preventDefault();
             createUserWithEmailAndPassword(auth, email, password)
               .then((userCredential) => {
-                // Signed up 
+
                 const user = userCredential.user;
-                // ...
-                console.log("success");
+
+                navigate("/");
               })
               .catch((error) => {
                 const errorCode = error.code;
                 const errorMessage = error.message;
-                // ..
-                console.log("error");
-                console.log(errorCode);
-                console.log(errorMessage);
               });
           }}>Sign up</button>
           <p className="account">If you have account<Link to="/Signin">Sign in</Link> now</p>
