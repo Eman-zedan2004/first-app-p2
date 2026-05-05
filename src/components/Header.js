@@ -51,9 +51,9 @@ export default function Header() {
               console.log("fail");
             });
           }} className="main-list">
-          <NavLink className="main-link">
+          <button className="main-link signout">
             Sign out
-          </NavLink>
+          </button>
         </li>}
       </ul>
     </header>
