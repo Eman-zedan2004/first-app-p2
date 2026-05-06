@@ -12,6 +12,7 @@ export default function SignUp () {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
+  const [url, setUrl] = useState("");
   const [error, setError] = useState(false);
   const [messageError, setMessageError] = useState("");
   let navigate = useNavigate();
@@ -33,13 +34,16 @@ export default function SignUp () {
           <input onChange={(eo) => {
             setPassword(eo.target.value)
           }} type="password" required placeholder="Password" />
+            <input onChange={(eo) => {
+            setUrl(eo.target.value)
+          }} type="url" required placeholder="Put Your Photo url" />
           <button onClick={(eo) => {
             eo.preventDefault();
             createUserWithEmailAndPassword(auth, email, password)
               .then((userCredential) => {
                 const user = userCredential.user;
                 updateProfile(auth.currentUser, {
-                  displayName: name, photoURL: "https://example.com/jane-q-user/profile.jpg"
+                  displayName: name, photoURL: url
                 }).then(() => {
                     // Profile updated!
                     // ...
