@@ -118,8 +118,9 @@ form p{
 
 /*Basic page*/
 .basic-page {
+  display: flex;
+  flex-direction: column;
   justify-content: center;
-  align-items: center;
  }
 
 .basic-page p {
@@ -131,6 +132,10 @@ form p{
   color: black;
 }
 
+.light .basic-page p time {
+  color: black;
+}
+
 .delete {
   margin-top: 25px;
   background-color: red;
@@ -139,9 +144,12 @@ form p{
   border-radius: 2px;
   border-color: red;
   line-height: 1.5;
+  width: 50%;
 }
 
 .delete:hover {
   color: #000000;
 }
+
+
 

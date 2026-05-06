@@ -1,11 +1,12 @@
 import { useEffect } from "react";
-import Content from "../components/Content";
+// import Content from "../components/Content";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import { Helmet } from 'react-helmet-async';
 import { useNavigate } from "react-router-dom";
 import { useAuthState } from 'react-firebase-hooks/auth';
 import { auth } from '../firebase/Config';
+import Moment from 'react-moment';
 
 export default function Basic() {
   const [user, loading, error] = useAuthState(auth);
@@ -30,8 +31,8 @@ export default function Basic() {
       <div className="basic-page">
         <p>User Name: {user.displayName}</p>
         <p>Email: {user.email}</p>
-        <p>Account Created: {user.metadata.creationTime}</p>
-        <p>Last Sign In: {user.metadata.lastSignInTime}</p>
+        <p>Account Created: <Moment fromNow date={user.metadata.creationTime} /></p>
+        <p>Last Sign In: <Moment fromNow date={user.metadata.lastSignInTime} /></p>
         <button className="delete">Delete Account</button>
       </div>
     </main>
