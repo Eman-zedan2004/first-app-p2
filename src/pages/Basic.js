@@ -13,33 +13,53 @@ export default function Basic() {
   let navigate = useNavigate();
 
   useEffect(() => {
-    if(!user){
+    if(!user && !loading){
     navigate("/")
     }
   });
-  return (
-    <>
-    <Helmet>
-      <title>Basic Page</title>
-      <meta
-      name="description"
-      content="Basic Page"
-      />
-    </Helmet>
-    <Header />
-    <main>
-      <div className="basic-page">
-        <p>User Name: {user.displayName}</p>
-        <p>Email: {user.email}</p>
-        <p>Account Created: <Moment fromNow date={user.metadata.creationTime} /></p>
-        <p>Last Sign In: <Moment fromNow date={user.metadata.lastSignInTime} /></p>
-        <button className="delete">Delete Account</button>
+  if (loading) {
+    return (
+      <div>
+        <Header />
+        <main><p>Initialising User...</p></main>
+        <Footer />
       </div>
-    </main>
-    {/* <Content data="Basic"/> */}
-    <Footer />
-    </>
-  );
+    );
+  }
+  if (error) {
+    return (
+      <div>
+        <Header />
+        <main><p>Error: {error}</p></main>
+        <Footer />
+      </div>
+    );
+  }
+  if (user) {
+    return (
+      <>
+      <Helmet>
+        <title>Basic Page</title>
+        <meta
+        name="description"
+        content="Basic Page"
+        />
+      </Helmet>
+      <Header />
+      <main>
+        <div className="basic-page">
+          <p>User Name: {user.displayName}</p>
+          <p>Email: {user.email}</p>
+          <p>Account Created: <Moment fromNow date={user.metadata.creationTime} /></p>
+          <p>Last Sign In: <Moment fromNow date={user.metadata.lastSignInTime} /></p>
+          <button className="delete">Delete Account</button>
+        </div>
+      </main>
+      {/* <Content data="Basic"/> */}
+      <Footer />
+      </>
+    );
+  }
 }
 
 
