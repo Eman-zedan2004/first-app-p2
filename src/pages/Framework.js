@@ -12,18 +12,46 @@ export default function Framework() {
   let navigate = useNavigate();
 
   useEffect(() => {
-    if(!user){
+    if(!user && !loading){
     navigate("/")
     }
+    if (!user.emailVerified) {
+      navigate("/");
+    }
   });
-  return (
-    <>
-    <Helmet>
-      <title>Framework Page</title>
-    </Helmet>
-    <Header />
-    <Content data="Framework"/>
-    <Footer />
-    </>
-  );
+
+  if (loading) {
+    return (
+      <div>
+        <Header />
+        <main><p>Loading...</p></main>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div>
+        <Header />
+        <main><p>Error: {error}</p></main>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (user) {
+    if (user.emailVerified) {
+      return (
+        <>
+        <Helmet>
+          <title>Framework Page</title>
+        </Helmet>
+        <Header />
+        <Content data="Framework"/>
+        <Footer />
+        </>
+      );
+    }
+  }
 }

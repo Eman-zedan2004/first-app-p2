@@ -12,19 +12,47 @@ export default function Tips() {
   let navigate = useNavigate();
 
   useEffect(() => {
-    if(!user){
+    if(!user && !loading){
     navigate("/")
     }
+    if (!user.emailVerified) {
+      navigate("/");
+    }
   });
-  return (
-    <>
-    <Helmet>
-      <title>Tips Page</title>
-    </Helmet>
-    <Header />
-    <Content data="Tips"/>
-    <Footer />
-    </>
-  );
+
+  if (loading) {
+    return (
+      <div>
+        <Header />
+        <main><p>Loading...</p></main>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div>
+        <Header />
+        <main><p>Error: {error}</p></main>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (user) {
+    if (user.emailVerified) {
+      return (
+        <>
+        <Helmet>
+          <title>Tips Page</title>
+        </Helmet>
+        <Header />
+        <Content data="Tips"/>
+        <Footer />
+        </>
+      );
+    }
+  }
 }
 

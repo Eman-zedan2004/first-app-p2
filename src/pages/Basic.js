@@ -16,6 +16,9 @@ export default function Basic() {
     if(!user && !loading){
     navigate("/")
     }
+    if (!user.emailVerified) {
+      navigate("/");
+    }
   });
   if (loading) {
     return (
@@ -36,29 +39,31 @@ export default function Basic() {
     );
   }
   if (user) {
-    return (
-      <>
-      <Helmet>
-        <title>Basic Page</title>
-        <meta
-        name="description"
-        content="Basic Page"
-        />
-      </Helmet>
-      <Header />
-      <main>
-        <div className="basic-page">
-          <p>User Name: {user.displayName}</p>
-          <p>Email: {user.email}</p>
-          <p>Account Created: <Moment className="moment" fromNow date={user.metadata.creationTime} /></p>
-          <p>Last Sign In: <Moment className="moment" fromNow date={user.metadata.lastSignInTime} /></p>
-          <button className="delete">Delete Account</button>
-        </div>
-      </main>
-      {/* <Content data="Basic"/> */}
-      <Footer />
-      </>
-    );
+    if (user.emailVerified) {
+      return (
+        <>
+        <Helmet>
+          <title>Basic Page</title>
+          <meta
+          name="description"
+          content="Basic Page"
+          />
+        </Helmet>
+        <Header />
+        <main>
+          <div className="basic-page">
+            <p>User Name: {user.displayName}</p>
+            <p>Email: {user.email}</p>
+            <p>Account Created: <Moment className="moment" fromNow date={user.metadata.creationTime} /></p>
+            <p>Last Sign In: <Moment className="moment" fromNow date={user.metadata.lastSignInTime} /></p>
+            <button className="delete">Delete Account</button>
+          </div>
+        </main>
+        {/* <Content data="Basic"/> */}
+        <Footer />
+        </>
+      );
+    }
   }
 }
 
