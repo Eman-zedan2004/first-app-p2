@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import { useAuthState } from 'react-firebase-hooks/auth';
 import { auth } from '../firebase/Config';
 import { Link } from "react-router-dom";
+import { sendEmailVerification } from "firebase/auth";
 
 export default function Home() {
   const [user, loading, error] = useAuthState(auth);
@@ -48,7 +49,12 @@ export default function Home() {
           <main>
             <div>
               <p>We Send You an Email to verify your account</p>
-              <button className="delete">Send Again</button>
+              <button onClick={() => {
+                sendEmailVerification(auth.currentUser)
+                .then(() => {
+                console.log("send again");
+                });
+              }} className="delete">Send Again</button>
             </div>
           </main>
           <Footer />
@@ -63,7 +69,7 @@ export default function Home() {
           <title>Home Page</title>
         </Helmet>
         <Header />
-        {user && <main className="hero-section">
+        <main className="hero-section">
           <div className="hero-text">
             <h2>Start your journey with Web Development</h2>
             <p>Learn step-by-step and build real projects.</p>
@@ -76,7 +82,7 @@ export default function Home() {
             alt=""
             className="hero-img"
           />
-        </main>}
+        </main>
         <Footer />
         </div>
       );
