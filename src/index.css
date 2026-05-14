@@ -132,7 +132,7 @@ form p{
   color: black;
 }
 
-.light .basic-page p time {
+.light .moment {
   color: black;
 }
 
@@ -151,5 +151,8 @@ form p{
   color: #000000;
 }
 
+.light p, span {
+  color: #000000;
+}
 
 

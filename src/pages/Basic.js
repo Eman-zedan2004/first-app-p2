@@ -21,7 +21,7 @@ export default function Basic() {
     return (
       <div>
         <Header />
-        <main><p>Initialising User...</p></main>
+        <main><p>Loading...</p></main>
         <Footer />
       </div>
     );
@@ -50,8 +50,8 @@ export default function Basic() {
         <div className="basic-page">
           <p>User Name: {user.displayName}</p>
           <p>Email: {user.email}</p>
-          <p>Account Created: <Moment fromNow date={user.metadata.creationTime} /></p>
-          <p>Last Sign In: <Moment fromNow date={user.metadata.lastSignInTime} /></p>
+          <p>Account Created: <Moment className="moment" fromNow date={user.metadata.creationTime} /></p>
+          <p>Last Sign In: <Moment className="moment" fromNow date={user.metadata.lastSignInTime} /></p>
           <button className="delete">Delete Account</button>
         </div>
       </main>

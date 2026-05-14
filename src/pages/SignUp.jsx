@@ -7,85 +7,123 @@ import { auth } from '../firebase/Config';
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { updateProfile } from "firebase/auth";
+import { useAuthState } from 'react-firebase-hooks/auth';
+import { sendEmailVerification } from "firebase/auth";
 
 export default function SignUp () {
+  const [user, loading, error] = useAuthState(auth);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [url, setUrl] = useState("");
-  const [error, setError] = useState(false);
+  const [errors, setErrors] = useState(false);
   const [messageError, setMessageError] = useState("");
   let navigate = useNavigate();
-  return (
-    <div>
-      <Helmet>
-        <title>Sign Up Page</title>
-      </Helmet>
-      <Header />
-      <main>
-        <form>
-          <p>Create a new account</p>
-          <input onChange={(eo) => {
-            setName(eo.target.value)
-          }} type="text" required placeholder="Username" />
-          <input onChange={(eo) => {
-            setEmail(eo.target.value)
-          }} type="email" required placeholder="Enter Your Email" />
-          <input onChange={(eo) => {
-            setPassword(eo.target.value)
-          }} type="password" required placeholder="Password" />
+
+  if (loading) {
+      return (
+        <div>
+          <Header />
+          <main><p>Loading...</p></main>
+          <Footer />
+        </div>
+      );
+  }
+
+  if(user) {
+    if (!user.emailVerified) {
+      return(
+        <div>
+          <Header />
+          <main>
+            <div>
+              <p>We Send You an Email to verify your account</p>
+              <button className="delete">Send Again</button>
+            </div>
+          </main>
+          <Footer />
+        </div>
+      )
+   }
+  }
+
+  if(!user) {
+    return (
+      <div>
+        <Helmet>
+          <title>Sign Up Page</title>
+        </Helmet>
+        <Header />
+        <main>
+          <form>
+            <p>Create a new account</p>
             <input onChange={(eo) => {
-            setUrl(eo.target.value)
-          }} type="url" required placeholder="Put Your Photo url" />
-          <button onClick={(eo) => {
-            eo.preventDefault();
-            createUserWithEmailAndPassword(auth, email, password)
-              .then((userCredential) => {
-                const user = userCredential.user;
-                updateProfile(auth.currentUser, {
-                  displayName: name, photoURL: url
-                }).then(() => {
-                    // Profile updated!
-                    // ...
-                }).catch((error) => {
-                    // An error occurred
-                    // ...
+              setName(eo.target.value)
+            }} type="text" required placeholder="Username" />
+            <input onChange={(eo) => {
+              setEmail(eo.target.value)
+            }} type="email" required placeholder="Enter Your Email" />
+            <input onChange={(eo) => {
+              setPassword(eo.target.value)
+            }} type="password" required placeholder="Password" />
+              <input onChange={(eo) => {
+              setUrl(eo.target.value)
+            }} type="url" required placeholder="Put Your Photo url" />
+            <button onClick={(eo) => {
+              eo.preventDefault();
+              createUserWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => {
+                  const user = userCredential.user;
+                  sendEmailVerification(auth.currentUser)
+                    .then(() => {
+                      // Email verification sent!
+                      // ...
+                    });
+                  updateProfile(auth.currentUser, {
+                    displayName: name, photoURL: url
+                  }).then(() => {
+                      // Profile updated!
+                      // ...
+                  }).catch((error) => {
+                      // An error occurred
+                      // ...
+                  });
+                  console.log(user);
+                  navigate("/");
+                })
+                .catch((error) => {
+                  const errorCode = error.code;
+                  const errorMessage = error.message;
+                  setErrors(true);
+                  switch(errorCode) {
+                  case "auth/invalid-email":
+                    setMessageError("wrong email");
+                  break;
+                  case "auth/invalid-credential":
+                    setMessageError("wrong password");
+                  break;
+                  case "auth/missing-password":
+                    setMessageError("enter password");
+                  break;
+                  case "auth/too-many-requests":
+                    setMessageError("try later!");
+                  break;
+                  case "auth/weak-password":
+                    setMessageError("weak password");
+                  break;
+                  default: 
+                    setMessageError("error");
+                  }
                 });
-                console.log(user);
-                navigate("/");
-              })
-              .catch((error) => {
-                const errorCode = error.code;
-                const errorMessage = error.message;
-                setError(true);
-                switch(errorCode) {
-                case "auth/invalid-email":
-                  setMessageError("wrong email");
-                break;
-                case "auth/invalid-credential":
-                  setMessageError("wrong password");
-                break;
-                case "auth/missing-password":
-                  setMessageError("enter password");
-                break;
-                case "auth/too-many-requests":
-                  setMessageError("try later!");
-                break;
-                case "auth/weak-password":
-                  setMessageError("weak password");
-                break;
-                default: 
-                  setMessageError("error");
-                }
-              });
-          }}>Sign up</button>
-          <p className="account">If you have account<Link to="/Signin">Sign in</Link> now</p>
-          {error && <p>{messageError}</p>}
-        </form>
-      </main>
-      <Footer />
-    </div>
-  );
+            }}>Sign up</button>
+            <p className="account">If you have account<Link to="/Signin">Sign in</Link> now</p>
+            {errors && <p>{messageError}</p>}
+          </form>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
 }
 
 
