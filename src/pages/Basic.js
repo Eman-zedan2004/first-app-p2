@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuthState } from 'react-firebase-hooks/auth';
 import { auth } from '../firebase/Config';
 import Moment from 'react-moment';
+import { deleteUser } from "firebase/auth";
 
 export default function Basic() {
   const [user, loading, error] = useAuthState(auth);
@@ -16,8 +17,10 @@ export default function Basic() {
     if(!user && !loading){
     navigate("/")
     }
-    if (!user.emailVerified) {
-      navigate("/");
+    if (user) {
+      if (!user.emailVerified) {
+        navigate("/");
+      }
     }
   });
   if (loading) {
@@ -56,7 +59,16 @@ export default function Basic() {
             <p>Email: {user.email}</p>
             <p>Account Created: <Moment className="moment" fromNow date={user.metadata.creationTime} /></p>
             <p>Last Sign In: <Moment className="moment" fromNow date={user.metadata.lastSignInTime} /></p>
-            <button className="delete">Delete Account</button>
+            <button onClick={() => {
+              deleteUser(user).then(() => {
+                // User deleted.
+                console.log("User deleted");
+              }).catch((error) => {
+                console.log(error);
+                // An error ocurred
+                // ...
+              });
+            }} className="delete">Delete Account</button>
           </div>
         </main>
         {/* <Content data="Basic"/> */}
