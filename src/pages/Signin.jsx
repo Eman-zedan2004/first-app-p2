@@ -13,6 +13,8 @@ export default function Signin () {
   const [password, setPassword] = useState("");
   const [error, setError] = useState(false);
   const [messageError, setMessageError] = useState("");
+  const [reset, setReset] = useState(false);
+  const [showForm, setShowForm] = useState("");
   let navigate = useNavigate();
   return (
     <div>
@@ -62,11 +64,20 @@ export default function Signin () {
           }}>Sign in</button>
           <p className="account">If you don't have account<Link to="/Signup">Sign up</Link> now</p>
           {error && <p>{messageError}</p>}
+          <p className="reset-pass" onClick={() => {
+            setShowForm("show-reset-form")
+          }}>reset password</p>
         </form>
-        <form className="reset-password">
-          <div className="close">X</div>
+        <form className={`reset-password ${showForm}`}>
+          <div className="close" onClick={() => {
+            setShowForm("")
+          }}>X</div>
           <input type="email" placeholder="Email" required />
-          <button>Reset Password</button>
+          <button onClick={(eo) => {
+            eo.preventDefault();
+            setReset(true);
+          }}>Reset Password</button>
+          {reset && <p className="reset-email">please check your email to reset password</p>}    
         </form>
       </main>
       <Footer />
