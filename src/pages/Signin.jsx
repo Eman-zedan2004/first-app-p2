@@ -6,6 +6,7 @@ import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from '../firebase/Config';
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import { sendPasswordResetEmail } from "firebase/auth";
 import "./Signin.css";
 
 export default function Signin () {
@@ -15,6 +16,7 @@ export default function Signin () {
   const [messageError, setMessageError] = useState("");
   const [reset, setReset] = useState(false);
   const [showForm, setShowForm] = useState("");
+  const [resetPassword, setResetPassword] = useState("");
   let navigate = useNavigate();
   return (
     <div>
@@ -72,10 +74,21 @@ export default function Signin () {
           <div className="close" onClick={() => {
             setShowForm("")
           }}>X</div>
-          <input type="email" placeholder="Email" required />
+          <input  onChange={(eo) => {
+            setResetPassword(eo.target.value)
+          }} type="email" placeholder="Email" required />
           <button onClick={(eo) => {
             eo.preventDefault();
-            setReset(true);
+          
+            sendPasswordResetEmail(auth, resetPassword)
+            .then(() => {
+              setReset(true);
+            })
+            .catch((error) => {
+              const errorCode = error.code;
+              const errorMessage = error.message;
+              console.error(errorMessage);
+            });
           }}>Reset Password</button>
           {reset && <p className="reset-email">please check your email to reset password</p>}    
         </form>
